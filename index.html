@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Prime Video Clone</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#00050d;
+    color:white;
+}
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:100;
+    margin:0 auto;
+    width:min(100%,1240px);
+    background:rgba(11,16,22,0.92);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 30px;
+    border-radius:0 0 30px 30px;
+    border:1px solid rgba(255,255,255,0.1);
+    box-shadow:0 24px 72px rgba(0,0,0,0.45);
+    backdrop-filter:blur(24px);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:800;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+}
+
+.menu{
+    display:flex;
+    gap:26px;
+    flex-wrap:wrap;
+    justify-content:left;
+}
+
+.menu a{
+    color:white;
+    text-decoration:none;
+    font-size:16px;
+    transition:color .25s ease;
+}
+
+.menu a:hover{
+    color:#1a98ff;
+    background:white;
+    border-width:40px;
+    border-height:40px;
+    padding:5px;
+    border-radius:25px;
+}
+
+.join{
+    background:#1a98ff;
+    color:white;
+    border:none;
+    padding:12px 24px;
+    border-radius:999px;
+    font-size:16px;
+    cursor:pointer;
+    white-space:nowrap;
+}
+
+.hero,
+.rentals{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    padding:48px 0 96px;
+    width:min(100%,1240px);
+    margin:0 auto;
+}
+
+.hero{
+    gap:52px;
+}
+
+.left,
+.rent-left{
+    width:45%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:24px;
+    padding-left:28px;
+}
+
+.left h1,
+.rent-left h1{
+    font-size:clamp(3rem,4.5vw,5.5rem);
+    line-height:1.02;
+    max-width:680px;
+}
+
+.left p,
+.rent-left p{
+    font-size:clamp(1.2rem,1.5vw,2rem);
+    line-height:1.55;
+    max-width:620px;
+    color:#e6eaf0;
+}
+
+.signin,
+.rent-left button{
+    width:min(280px,100%);
+    padding:18px 0;
+    background:white;
+    color:#111;
+    border:none;
+    border-radius:999px;
+    font-size:1.15rem;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.right,
+.rent-right{
+    width:55%;
+    position:relative;
+    min-height:560px;
+    overflow:hidden;
+    border-radius:38px;
+    box-shadow:0 50px 80px rgba(0,0,0,0.55);
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0) 60%);
+}
+
+.right img,
+.rent-right img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transform:translateZ(0);
+}
+
+.right::before,
+.rent-right::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    width:260px;
+    height:100%;
+    background:linear-gradient(
+        to right,
+        #000 0%,
+        rgba(0,0,0,0.96) 16%,
+        rgba(0,0,0,0.6) 36%,
+        rgba(0,0,0,0) 100%
+    );
+    pointer-events:none;
+}
+
+@media (max-width:1100px){
+    .hero,
+    .rentals{
+        flex-direction:column-reverse;
+        padding-top:24px;
+    }
+
+    .left,
+    .rent-left,
+    .right,
+    .rent-right{
+        width:100%;
+    }
+
+    .left,
+    .rent-left{
+        padding-left:0;
+    }
+
+    nav{
+        padding:16px 24px;
+        width:min(100%,1100px);
+    }
+}
+
+@media (max-width:780px){
+    nav{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:16px;
+        padding:18px 20px;
+    }
+
+    .menu{
+        width:100%;
+        justify-content:flex-start;
+        gap:16px;
+    }
+
+    .hero,
+    .rentals{
+        padding:28px 16px 60px;
+    }
+
+    .left,
+    .rent-left{
+        padding-left:0;
+    }
+
+    .left h1,
+    .rent-left h1{
+        font-size:clamp(2.75rem,6vw,4rem);
+    }
+}
+.foot{
+    width:130px;
+    height:100px;
+    display:block;
+    margin:0 auto;
+    
+}
+footer{
+    background-color:#222222;;}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+    <div class="logo" allign="center">prime video</div>
+
+    <div class="menu">
+        <a href="file:///c%3A/Users/lasya/OneDrive/Desktop/ccc/index.html" target="_self">Home</a>
+        <a href="https://www.primevideo.com/movie">Movies</a>
+        <a href="https://www.primevideo.com/tv">TV Shows</a>
+        <a href="https://www.primevideo.com/livetv">Live TV</a>
+        <a href="https://www.primevideo.com/addons">Subscriptions</a>
+    </div>
+
+    <button class="join">Join Prime</button>
+</nav>
+
+<!-- SECTION 1 -->
+
+<section class="hero">
+
+    <div class="left">
+        <h1>Welcome to Prime Video</h1>
+
+        <p>
+            Join Prime to watch the latest movies,
+            TV shows and award-winning Amazon Originals
+        </p>
+
+        <button class="signin">
+            Sign in to join Prime
+        </button>
+    </div>
+
+    <div class="right">
+        <img src="https://m.media-amazon.com/images/G/31/AmazonVideo/2019/MLP._SX1440_CR575,0,865,675_QL80_AC_FP_.jpg" alt="Prime Video Hero">
+    </div>
+
+</section>
+
+<!-- SECTION 2 -->
+
+<section class="rentals">
+
+    <div class="rent-left">
+        <h1>Movie rentals on Prime Video</h1>
+
+        <p>
+            Early Access to new movies,
+            before digital subscription
+        </p>
+
+        <button>
+            Rent now
+        </button>
+    </div>
+
+    <div class="rent-right">
+        <img src="https://m.media-amazon.com/images/G/31/AmazonVideo/2021/X-site/MLP/TVOD/TVOD_MLP_Right.jpg" alt="">
+    </div>
+
+</section>
+<footer>
+    <img class="foot" src="https://m.media-amazon.com/images/G/01/digital/video/acquisition/logo/pv_logo_white._CB548637580_.png" alt="Amazon">
+    <div style="display: flex; justify-content: center; gap: 20px; color:#79b8f3;">
+        <a href="#" style="color:#79b8f3; text-decoration:none;">Terms and Privacy note</a>
+        <a href="#" style="color:#79b8f3; text-decoration:none;">Help</a>
+        <a href="#" style="color:#79b8f3; text-decoration:none;">Send Us Feedback</a>
+    </div>
+</footer>
+</body>
+</html>
